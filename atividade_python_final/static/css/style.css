@@ -1,0 +1,51 @@
+body {
+    background: #f5f7fb;
+    min-height: 100vh;
+}
+
+.card {
+    border-radius: 14px;
+}
+
+.task-card {
+    transition: transform .15s ease, box-shadow .15s ease;
+    border-left: 5px solid transparent !important;
+}
+
+.task-card:hover {
+    transform: translateY(-3px);
+}
+
+.status-pendente {
+    border-left-color: #ffc107 !important;
+}
+
+.status-em-andamento {
+    border-left-color: #0d6efd !important;
+}
+
+.status-concluida {
+    border-left-color: #198754 !important;
+}
+
+.dark-mode {
+    background: #121212 !important;
+    color: #eee;
+}
+
+.dark-mode .card,
+.dark-mode .form-control,
+.dark-mode .form-select,
+.dark-mode .alert-light {
+    background: #1e1e1e !important;
+    color: #eee;
+    border-color: #333;
+}
+
+.dark-mode .text-muted {
+    color: #aaa !important;
+}
+
+.dark-mode footer {
+    color: #aaa !important;
+}

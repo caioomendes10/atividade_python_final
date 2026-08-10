@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% set editando = tarefa is not none %}
+{% block title %}{{ "Editar" if editando else "Nova" }} tarefa - TaskPanel{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h2 class="mb-4"><i class="bi bi-{{ 'pencil-square' if editando else 'plus-circle' }}"></i>
+                    {{ "Editar tarefa" if editando else "Nova tarefa" }}</h2>
+                <form method="post">
+                    <label class="form-label">Título</label>
+                    <input type="text" name="titulo" class="form-control mb-3"
+                           value="{{ tarefa['titulo'] if editando else '' }}" required>
+
+                    <label class="form-label">Descrição</label>
+                    <textarea name="descricao" class="form-control mb-3" rows="5">{{ tarefa['descricao'] if editando else '' }}</textarea>
+
+                    <label class="form-label">Status</label>
+                    <select name="status" class="form-select mb-4">
+                        {% set atual = tarefa['status'] if editando else 'Pendente' %}
+                        <option {{ 'selected' if atual == 'Pendente' }}>Pendente</option>
+                        <option {{ 'selected' if atual == 'Em andamento' }}>Em andamento</option>
+                        <option {{ 'selected' if atual == 'Concluída' }}>Concluída</option>
+                    </select>
+
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancelar</a>
+                    <button class="btn btn-primary"><i class="bi bi-save"></i> Salvar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
